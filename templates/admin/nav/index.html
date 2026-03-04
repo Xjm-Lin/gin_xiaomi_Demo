@@ -1,0 +1,49 @@
+{{define "admin/role/index.html"}}
+
+<!-- 将公共的标题部分进行抽离 -->
+{{template "admin/public/page_header.html"}}
+
+
+    <!--列表展示-->
+    <div class="table-responsive">
+        <table class="table table-bordered">
+            <thead>
+                <tr class="th">
+                    <th>角色名称</th>
+                    <th>角色描述</th>
+                    <th>角色状态</th>
+                    <th>添加时间</th>
+                    <th class="text-center">操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{range $key,$value:= .roleList}}
+                    <tr>
+                        <td>{{$value.Title}}</td>
+                        <td>{{$value.Description}}</td>
+                        <td>
+                            {{if eq $value.Status 1}}
+                            <!-- 使用ajax实现状态的修改 -->
+                            <img class="chStatus" data-id="{{$value.Id}}" data-table="role" data-field="status" src="/static/admin/images/yes.gif">
+                            {{else}}
+                            <img class="chStatus" data-id="{{$value.Id}}" data-table="role" data-field="status" src="/static/admin/images/no.gif">
+                            {{end}}
+                        </td>
+                        <td>{{$value.AddTime}}</td>
+
+                        <th class="text-center">
+                            <a href="/admin/role/auth?id={{$value.Id}}">授权</a>
+                            <a href="/admin/role/edit?id={{$value.Id}}">修改</a>
+                            <a class="delete" href="/admin/role/delete?id={{$value.Id}}">删除</a>
+                        </th>
+                    </tr>
+                {{end}}
+                
+            </tbody>
+        </table>
+    </div>
+
+    </body>
+
+    </html>
+    {{end}}

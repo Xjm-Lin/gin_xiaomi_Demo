@@ -1,0 +1,38 @@
+
+{{ define "admin/public/page_aside.html" }}
+
+
+<ul class="aside">
+    {{$isSuper := .IsSuper}}
+    {{range $key,$value := .AccessList}}  
+        {{if $isSuper}} 		
+            <li>
+                <h4>{{$value.ModuleName}}</h4>                
+                <ul>
+                    {{range $k,$v := $value.AccessItem}}  
+                        {{if eq $v.Type 2}} 		  
+                            <li class="list-group-item"> <a href="/admin/{{$v.Url}}" target="rightMain">{{$v.ActionName}}</a></li>
+                        {{end}}
+                    {{end}}
+                </ul>
+            </li>  
+        {{else}} 
+            {{if eq $value.Checked true}} 	
+                <li>
+                    <h4>{{$value.ModuleName}}</h4>                    
+                    <ul>
+                        {{range $k,$v := $value.AccessItem}} 
+                            {{if eq $v.Checked true}}  
+                                {{if eq $v.Type 2}} 		  
+                                    <li class="list-group-item"> <a href="/admin/{{$v.Url}}" target="rightMain">{{$v.ActionName}}</a></li>
+                                {{end}}
+                            {{end}}
+                        {{end}}
+                    </ul>
+                </li>  
+            {{end}} 
+        {{end}} 
+    {{end}}
+</ul>
+
+{{end}}

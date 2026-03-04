@@ -1,0 +1,91 @@
+{{define "itying/product/list.html"}}
+
+<!-- 引入公共部分的导航头 -->
+ {{ template "itying/public/page_header.html" .}}
+
+<!-- 引入中间导航 -->
+{{ template "itying/public/middle_nav.html" .}}
+
+<!-- 分页显示数据 -->
+<script type="text/javascript" src="/static/admin/js/jqPaginator.js"></script>
+
+<link rel="stylesheet" href="/static/admin/bootstrap/css/bootstrap.css">
+<link rel="stylesheet" href="/static/admin/css/basic.css">
+
+<!-- end banner_x -->
+
+	<!-- start banner_y -->
+	<!-- end banner -->
+
+	<!-- start danpin -->
+		<div class="danpin center">
+			
+		
+			<div class="search-filter center">
+				<ul class="item show-less" id="list_item_class">
+					<span>分类:</span>
+					{{$currentId:=.currentCate.Id}}
+
+					{{range $key,$value:=.subGoodsCate}}
+						{{if eq $value.Link ""}}
+							{{if eq $currentId $value.Id}}
+								<li><a class="active" href="category{{$value.Id}}">{{$value.Title}}</a></li>
+							{{else}}
+								<li><a href="category{{$value.Id}}">{{$value.Title}}</a></li>
+							{{end}}
+						{{else}}
+							<li><a href="{{$value.Link}}" target="_blank">{{$value.Title}}</a></li>
+						{{end}}
+					{{end}}
+				</ul>
+
+			</div>
+			<div class="main center mb20">		
+
+				{{range $key,$value:=.goodsList}}
+
+				<div class="mingxing fl mb20" style="border:2px solid #fff;width:230px;cursor:pointer;" onmouseout="this.style.border='2px solid #fff'" onmousemove="this.style.border='2px solid red'">
+					<div class="sub_mingxing">
+						<a href="detail?id={{$value.Id}}" target="_blank">
+							<img src="{{$value.GoodsImg | FormatImag}}" alt="{{$value.Title}}">
+						</a>
+					</div>
+					<div class="pinpai"><a href="">{{$value.Title}}</a></div>
+					<div class="jiage">{{$value.Price}}元</div>
+				</div>
+
+				{{end}}
+				
+			</div>
+			<div class="clear"></div>
+			<!-- 显示分页 -->
+            <div class="pagination" id="pagination"></div>
+		</div>
+	</div>
+		
+		<!-- 引入公共底部 -->
+		{{template "itying/public/page_footer.html" .}}
+
+	<!-- end danpin -->
+
+
+	</body>
+</html>
+
+
+<script>
+    //显示分页
+    $('#pagination').jqPaginator({
+        totalPages: {{.totalPages}},
+        visiblePages: 5,
+        currentPage: {{.page}},
+        onPageChange: function (num, type) {
+			 if(type=="change"){
+				location.href="/category{{.currentCate.Id}}?page="+num;
+			}
+        }
+    });
+
+</script>
+
+{{end}}
